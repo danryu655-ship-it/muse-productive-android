@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/tambah_akun"
+        android:textColor="@color/teks"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Akun dibuat di HP ini, lalu jendela akunnya dibuka buat login + kalibrasi seperti akun lain. Tiap akun = satu akun Muse beneran dengan sesi login sendiri."
+        android:textColor="@color/teks_redup" />
+
+    <EditText
+        android:id="@+id/etNama"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@color/bg_input"
+        android:hint="@string/nama_akun_hint"
+        android:padding="10dp"
+        android:textColor="@color/teks"
+        android:textColorHint="@color/teks_redup" />
+
+    <EditText
+        android:id="@+id/etPeran"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@color/bg_input"
+        android:hint="@string/peran_hint"
+        android:padding="10dp"
+        android:textColor="@color/teks"
+        android:textColorHint="@color/teks_redup" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnBatal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/batal" />
+
+        <Button
+            android:id="@+id/btnTambah"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/tambah" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<resources>
+    <color name="bg">#0E1116</color>
+    <color name="bg_card">#171C26</color>
+    <color name="bg_input">#1F2633</color>
+    <color name="teks">#E8EAF0</color>
+    <color name="teks_redup">#9AA3B2</color>
+    <color name="aksen">#2E4BFF</color>
+    <color name="bubble_saya">#1F6F5C</color>
+    <color name="bubble_anggota">#232B3A</color>
+    <color name="hijau">#2FBF71</color>
+    <color name="kuning">#E8B93C</color>
+    <color name="merah">#E5484D</color>
+    <color name="abu">#6B7280</color>
+    <color name="garis">#262E3D</color>
+    <color name="putih">#FFFFFF</color>
+</resources>

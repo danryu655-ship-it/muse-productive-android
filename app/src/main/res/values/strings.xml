@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Muse Productive</string>
+    <string name="cari_chat">Cari chat…</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_akun">Akun</string>
+    <string name="tab_pengaturan">Pengaturan</string>
+    <string name="tambah_akun">Tambah akun</string>
+    <string name="tulis_pesan">Tulis pesan…</string>
+    <string name="atur_akun">Atur akun</string>
+    <string name="muat_ulang">Muat ulang</string>
+    <string name="kalibrasi_relay">Kalibrasi relay</string>
+    <string name="relay_dikonfigurasi">Relay dikonfigurasi · Chat terkunci</string>
+    <string name="relay_belum_dikonfigurasi">Relay belum dikonfigurasi</string>
+    <string name="online">Online</string>
+    <string name="offline">Offline</string>
+    <string name="nama_akun_hint">Nama akun (mis. Budi Santoso)</string>
+    <string name="peran_hint">Peran (opsional, mis. Riset Pasar)</string>
+    <string name="batal">Batal</string>
+    <string name="tambah">Tambah</string>
+    <string name="alamat_hub">Alamat hub</string>
+    <string name="token_hub">Token hub</string>
+    <string name="nama_pemilik">Nama pemilik</string>
+    <string name="alamat_muse">Alamat situs Muse</string>
+    <string name="simpan">Simpan</string>
+    <string name="hapus_token">Hapus token tersimpan</string>
+    <string name="ijinkan_latar">Izinkan jalan di latar</string>
+    <string name="kalibrasi_langkah1">Langkah 1 dari 3: ketuk kolom ketik chat</string>
+    <string name="kalibrasi_langkah2">Langkah 2 dari 3: ketuk tombol kirim</string>
+    <string name="kalibrasi_langkah3">Langkah 3 dari 3: ketuk satu balon balasan Muse</string>
+    <string name="kalibrasi_selesai">Kalibrasi selesai — chat terkunci</string>
+    <string name="kalibrasi_batal">Kalibrasi dibatalkan</string>
+    <string name="belum_login">Belum login — masuk dulu di jendela akun ini</string>
+    <string name="kirim">Kirim</string>
+    <string name="grup_baru">Grup baru</string>
+</resources>

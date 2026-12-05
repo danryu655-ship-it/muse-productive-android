@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- WAJIB: tanpa izin ini semua panggilan jaringan gagal. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:name=".MpApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MuseProductive"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".GroupActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".AddAccountActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!--
+          Jendela akun: SATU PROSES PER SLOT. Android WebView berbagi cookie
+          per proses, jadi satu-satunya cara tiap akun Muse punya sesi login
+          sendiri adalah tiap slot jalan di prosesnya sendiri. Slot N memakai
+          Activity SlotNActivity + Service SlotNService dalam proses :slotN.
+          WebView di Activity (terlihat, buat login/kalibrasi) dan WebView
+          headless di Service (buat relay) hidup di proses yang sama, jadi
+          sesinya sama.
+        -->
+        <activity android:name=".Slot1Activity" android:exported="false" android:process=":slot1" android:screenOrientation="portrait" />
+        <activity android:name=".Slot2Activity" android:exported="false" android:process=":slot2" android:screenOrientation="portrait" />
+        <activity android:name=".Slot3Activity" android:exported="false" android:process=":slot3" android:screenOrientation="portrait" />
+        <activity android:name=".Slot4Activity" android:exported="false" android:process=":slot4" android:screenOrientation="portrait" />
+        <activity android:name=".Slot5Activity" android:exported="false" android:process=":slot5" android:screenOrientation="portrait" />
+        <activity android:name=".Slot6Activity" android:exported="false" android:process=":slot6" android:screenOrientation="portrait" />
+        <activity android:name=".Slot7Activity" android:exported="false" android:process=":slot7" android:screenOrientation="portrait" />
+        <activity android:name=".Slot8Activity" android:exported="false" android:process=":slot8" android:screenOrientation="portrait" />
+        <activity android:name=".Slot9Activity" android:exported="false" android:process=":slot9" android:screenOrientation="portrait" />
+        <activity android:name=".Slot10Activity" android:exported="false" android:process=":slot10" android:screenOrientation="portrait" />
+
+        <service android:name=".Slot1Service" android:exported="false" android:process=":slot1" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot2Service" android:exported="false" android:process=":slot2" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot3Service" android:exported="false" android:process=":slot3" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot4Service" android:exported="false" android:process=":slot4" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot5Service" android:exported="false" android:process=":slot5" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot6Service" android:exported="false" android:process=":slot6" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot7Service" android:exported="false" android:process=":slot7" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot8Service" android:exported="false" android:process=":slot8" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot9Service" android:exported="false" android:process=":slot9" android:foregroundServiceType="dataSync" />
+        <service android:name=".Slot10Service" android:exported="false" android:process=":slot10" android:foregroundServiceType="dataSync" />
+
+    </application>
+
+</manifest>

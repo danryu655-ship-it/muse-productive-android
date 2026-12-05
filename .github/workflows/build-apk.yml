@@ -1,0 +1,101 @@
+# Build APK Muse Productive Android di GitHub Actions.
+# Cara pakai:
+#   1. Commit + push ke main (workflow_dispatch), atau buat tag v1.0.0.
+#   2. Tab Actions > Build APK > Run workflow.
+#      APK muncul di bawah run itu, bagian Artifacts.
+#   3. Kalau mau rilis: buat tag v1.0.0 di commit main terbaru,
+#      push tag-nya, APK otomatis masuk ke GitHub Releases.
+# Signing: memakai release keystore tetap dari secret repo
+# (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#  ANDROID_KEY_PASSWORD, ANDROID_KEY_ALIAS).
+# Kalau secret itu BELUM diisi, build jalan dengan debug APK saja —
+# JANGAN rilis APK itu sebagai update resmi, karena tanda tangannya
+# beda dan HP akan menolak update. Isi keempat secret itu dulu di
+# repo: Settings > Secrets and variables > Actions.
+# Jangan pernah menulis nilai secret di file ini atau di chat.
+name: Build APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Setup release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::ANDROID_KEYSTORE_BASE64 belum diisi - build debug saja. Isi 4 secret keystore di Settings > Secrets and variables > Actions sebelum rilis resmi."
+            echo "HAS_KEYSTORE=false" >> $GITHUB_ENV
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > app/muse-productive-release.keystore
+          if [ ! -s app/muse-productive-release.keystore ]; then
+            echo "::error::Keystore hasil decode kosong - cek isi secret ANDROID_KEYSTORE_BASE64."
+            exit 1
+          fi
+          echo "HAS_KEYSTORE=true" >> $GITHUB_ENV
+
+      - name: Build debug APK
+        if: env.HAS_KEYSTORE == 'false'
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Build release APK
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          MP_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          MP_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: ./gradlew assembleRelease -PMP_STORE_PASSWORD="$MP_STORE_PASSWORD" -PMP_KEY_PASSWORD="$MP_KEY_PASSWORD" -PMP_KEY_ALIAS="$MP_KEY_ALIAS" --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+
+      - name: Upload release APK artifact
+        if: env.HAS_KEYSTORE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload APK to Release
+        if: startsWith(github.ref, 'refs/tags/') && env.HAS_KEYSTORE == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: app/build/outputs/apk/release/app-release.apk
+          generate_release_notes: true

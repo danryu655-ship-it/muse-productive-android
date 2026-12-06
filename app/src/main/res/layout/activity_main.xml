@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <TextView
@@ -105,34 +106,43 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
         android:background="@color/bg_card"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/btnTabChat"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="@android:color/transparent"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="0dp"
             android:text="@string/tab_chat"
-            android:textColor="@color/putih" />
+            android:textColor="@color/putih"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/btnTabAkun"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="@android:color/transparent"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="0dp"
             android:text="@string/tab_akun"
-            android:textColor="@color/teks_redup" />
+            android:textColor="@color/teks_redup"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/fabTambah"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="@android:color/transparent"
+            android:minHeight="0dp"
             android:text="+"
             android:textColor="@color/putih"
             android:textSize="22sp" />
@@ -140,10 +150,14 @@
         <Button
             android:id="@+id/btnTabPengaturan"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:background="@android:color/transparent"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="0dp"
             android:text="@string/tab_pengaturan"
-            android:textColor="@color/teks_redup" />
+            android:textColor="@color/teks_redup"
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

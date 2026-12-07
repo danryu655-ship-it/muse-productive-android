@@ -2,6 +2,7 @@ package com.danryu.museproductive
 
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -34,6 +35,8 @@ class MainActivity : AppCompatActivity() {
         binding.btnTabChat.setOnClickListener { tampilkanTab(0) }
         binding.btnTabAkun.setOnClickListener { tampilkanTab(1) }
         binding.btnTabPengaturan.setOnClickListener { tampilkanTab(2) }
+        binding.btnBroadcast.setOnClickListener { tampilkanTab(0) }
+        binding.btnKalibrasiRelay.setOnClickListener { bukaKalibrasiAkunPertama() }
         binding.fabTambah.setOnClickListener {
             startActivity(Intent(this, AddAccountActivity::class.java))
         }
@@ -55,9 +58,32 @@ class MainActivity : AppCompatActivity() {
         binding.viewChat.visibility = if (tab == 0) View.VISIBLE else View.GONE
         binding.viewAkun.visibility = if (tab == 1) View.VISIBLE else View.GONE
         binding.viewPengaturan.visibility = if (tab == 2) View.VISIBLE else View.GONE
-        binding.btnTabChat.setTextColor(if (tab == 0) Color.WHITE else getColor(R.color.teks_redup))
-        binding.btnTabAkun.setTextColor(if (tab == 1) Color.WHITE else getColor(R.color.teks_redup))
-        binding.btnTabPengaturan.setTextColor(if (tab == 2) Color.WHITE else getColor(R.color.teks_redup))
+        aturNav(binding.btnTabChat, tab == 0)
+        aturNav(binding.btnTabAkun, tab == 1)
+        aturNav(binding.btnTabPengaturan, tab == 2)
+    }
+
+    /** Tab aktif: pill putih + teks gelap; tab lain: transparan + teks redup. */
+    private fun aturNav(btn: android.widget.Button, aktif: Boolean) {
+        if (aktif) {
+            btn.setBackgroundResource(R.drawable.bg_nav_active)
+            btn.setTextColor(getColor(R.color.gelap))
+        } else {
+            btn.setBackgroundResource(android.R.color.transparent)
+            btn.setTextColor(getColor(R.color.teks_redup))
+        }
+    }
+
+    /** Kalibrasi relay hidup di jendela akun — buka akun pertama bila ada. */
+    private fun bukaKalibrasiAkunPertama() {
+        val pertama = store.load().members.firstOrNull()
+        if (pertama == null) {
+            startActivity(Intent(this, AddAccountActivity::class.java))
+            return
+        }
+        val intent = Intent(this, Slots.activityClassFor(pertama.slot))
+        intent.putExtra(AccountWebActivity.EXTRA_MEMBER_ID, pertama.id)
+        startActivity(intent)
     }
 
     private fun muatUlang() {
@@ -174,7 +200,13 @@ class MemberAdapter(
         h.tvNama.text = m.name
         h.tvPeran.text = m.role
         h.tvAvatar.text = m.name.firstOrNull()?.toString() ?: "?"
-        try { h.tvAvatar.setBackgroundColor(Color.parseColor(m.color)) } catch (e: Exception) { }
+        val warnaAvatar = try { Color.parseColor(m.color) } catch (e: Exception) {
+            h.itemView.context.getColor(R.color.aksen)
+        }
+        h.tvAvatar.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(warnaAvatar)
+        }
         val terkunci = m.calibration != null
         h.tvStatus.text = if (terkunci) "Siap menerima bel" else "Belum dikalibrasi"
         h.dot.setBackgroundColor(

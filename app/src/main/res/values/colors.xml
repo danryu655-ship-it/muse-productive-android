@@ -13,4 +13,10 @@
     <color name="abu">#6B7280</color>
     <color name="garis">#262E3D</color>
     <color name="putih">#FFFFFF</color>
+    <color name="ungu_gradasi">#5B21B6</color>
+    <color name="teal_gradasi">#0F766E</color>
+    <color name="magenta_gradasi">#9D174D</color>
+    <color name="bg_card_baru">#241A33</color>
+    <color name="garis_kartu">#3D3352</color>
+    <color name="gelap">#111827</color>
 </resources>

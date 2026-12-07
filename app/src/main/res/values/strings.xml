@@ -4,7 +4,10 @@
     <string name="tab_chat">Chat</string>
     <string name="tab_akun">Akun</string>
     <string name="tab_pengaturan">Pengaturan</string>
-    <string name="tambah_akun">Tambah akun</string>
+    <string name="tambah_akun">Tambahkan Akun</string>
+    <string name="tambah_akun_sub">Ketuk untuk masuk akun baru</string>
+    <string name="tagline">Semua akunmu, satu tempat</string>
+    <string name="broadcast">Broadcast</string>
     <string name="tulis_pesan">Tulis pesan…</string>
     <string name="atur_akun">Atur akun</string>
     <string name="muat_ulang">Muat ulang</string>

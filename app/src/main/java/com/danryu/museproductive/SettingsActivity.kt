@@ -31,7 +31,12 @@ class SettingsActivity : AppCompatActivity() {
         } else {
             "Tersimpan: ${samarkanToken(data.settings.hubToken)} — kosongkan bila tidak diganti"
         }
-        binding.tvVersi.text = "Muse Productive Android v1.0.0 (v0.1 — rangka + relay inti)"
+        val versi = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+        } catch (e: Exception) {
+            "?"
+        }
+        binding.tvVersi.text = "Muse Multiverse Android v$versi"
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSimpan.setOnClickListener {

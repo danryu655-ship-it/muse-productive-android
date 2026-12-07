@@ -64,7 +64,10 @@ data class Settings(
     val ownerPhotoDataUrl: String? = null,
     val hubUrl: String = "",     // KOSONG bawaan — isi sendiri bila punya hub sendiri
     val hubToken: String = "",    // ditempel sekali, tampil tersamar, jangan di-commit
-    val panelWidthDp: Int = 330
+    val panelWidthDp: Int = 330,
+    val accountGrid: Boolean = false, // daftar akun: false = list, true = grid 2 kolom
+    val wallpaper: String = "gradient", // gradient | bukit | senja | malam | lavender | custom
+    val themeMode: String = "system" // system | light | dark
 )
 
 data class AppData(

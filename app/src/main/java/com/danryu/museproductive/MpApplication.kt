@@ -13,6 +13,13 @@ import android.webkit.WebView
 class MpApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Terapkan tema tersimpan (Terang/Gelap/Ikuti sistem) sebelum layar
+        // pertama dibuat.
+        try {
+            val mode = Store(this).load().settings.themeMode
+            terapkanTema(mode)
+        } catch (e: Exception) {
+        }
         val proc: String? = if (Build.VERSION.SDK_INT >= 28) {
             Application.getProcessName()
         } else {

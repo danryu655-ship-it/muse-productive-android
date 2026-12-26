@@ -7,6 +7,19 @@ chat tiap akun, lalu balasan tiap akun dipanen kembali ke grup.
 
 Aplikasi independen — bukan produk Meta. Dibangun dari nol (native Kotlin).
 
+## Proyeksi tampilan (mockup)
+
+![Mockup proyeksi tampilan Muse Multiverse](docs/mockup-tampilan.svg)
+
+Ini **mockup/proyeksi saja, bukan tampilan APK saat ini** (v1.0.5 masih
+tampilan sebelumnya). Arah tampilannya: hitam kehijauan aksen lime, ring
+ringkasan akun, tab provider, tombol Broadcast + Muse Talk, dan grid akun
+2 kolom. Nama, status aktif, dan angka sisa token di gambar adalah **contoh**;
+pada proyeksi finalnya, sesudah login kartu akun menampilkan nama akun siapa,
+aktif atau tidak (atau terakhir aktif kapan), dan sisa token yang dibaca dari
+halaman akun Muse saat login, disimpan lokal beserta waktu bacanya. Bila
+gagal dibaca, kartu menulis "belum terbaca" — bukan angka contoh.
+
 ## Cara kerja akun & login (penting)
 
 - Tiap anggota = **satu akun Muse beneran** dengan sesi login sendiri.

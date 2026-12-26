@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="880" viewBox="0 0 420 880" role="img" aria-label="Mockup proyeksi tampilan Muse Multiverse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1106"/>
+      <stop offset=".55" stop-color="#070a04"/>
+      <stop offset="1" stop-color="#050703"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c4212"/>
+      <stop offset="1" stop-color="#141f0a"/>
+    </linearGradient>
+    <linearGradient id="ava1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#65a30d"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <linearGradient id="ava2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+    <linearGradient id="ava3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="ava4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+    <linearGradient id="ava5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <style>
+      text{font-family:Inter,Roboto,Arial,sans-serif;fill:#f5f7ef}
+      .muted{fill:#d8dccf}.dim{fill:#aeb8a0}.lime{fill:#a3e635}
+      .small{font-size:12px}.tiny{font-size:11px}
+    </style>
+  </defs>
+
+  <rect width="420" height="880" rx="36" fill="url(#bg)"/>
+  <ellipse cx="350" cy="60" rx="190" ry="120" fill="#84cc16" opacity=".10"/>
+
+  <text x="24" y="52" font-size="20" font-weight="800">MUSE <tspan class="lime">MULTIVERSE</tspan></text>
+  <circle cx="376" cy="44" r="21" fill="#ffffff" opacity=".05" stroke="#ffffff" stroke-opacity=".18"/>
+  <path d="M376 34a7 7 0 0 1 7 7c0 6 2 7 2 7h-18s2-1 2-7a7 7 0 0 1 7-7z" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="376" cy="51" r="2" fill="#fff"/>
+
+  <!-- Ringkasan akun -->
+  <rect x="18" y="78" width="384" height="252" rx="28" fill="url(#card)" stroke="#a3e635" stroke-opacity=".18"/>
+  <text x="36" y="108" font-size="11" letter-spacing="2.5" class="muted">RINGKASAN AKUN</text>
+  <circle cx="104" cy="190" r="56" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="11"/>
+  <circle cx="104" cy="190" r="56" fill="none" stroke="#a3e635" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="351.9" stroke-dashoffset="246.3" transform="rotate(-90 104 190)"/>
+  <text x="104" y="182" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="900" font-size="27" class="lime">m</text>
+  <text x="104" y="210" text-anchor="middle" font-size="24" font-weight="800">3/10</text>
+  <text x="104" y="228" text-anchor="middle" class="small dim">akun</text>
+  <text x="188" y="164" font-size="26" font-weight="800">Muse</text>
+  <text x="188" y="190" font-size="14" font-weight="800" class="lime">3 akun siap dipakai</text>
+  <text x="188" y="216" font-size="13.5" class="muted">Sesi tiap akun terpisah, ketuk</text>
+  <text x="188" y="236" font-size="13.5" class="muted">logo untuk pindah.</text>
+
+  <rect x="32" y="262" width="356" height="56" rx="19" fill="#090e05" opacity=".72"/>
+  <rect x="38" y="267" width="82" height="46" rx="15" fill="#65a30d" opacity=".24" stroke="#a3e635" stroke-width="1.6"/>
+  <text x="79" y="289" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="900" font-size="19" class="lime">m</text>
+  <text x="79" y="306" text-anchor="middle" class="small" font-weight="700">Muse</text>
+  <text x="166" y="291" text-anchor="middle" font-size="20" class="muted">✳</text>
+  <text x="166" y="308" text-anchor="middle" class="small muted">Claude</text>
+  <text x="253" y="291" text-anchor="middle" font-size="19" class="muted">✦</text>
+  <text x="253" y="308" text-anchor="middle" class="small muted">Gemini</text>
+  <text x="340" y="291" text-anchor="middle" font-size="19" class="muted">◎</text>
+  <text x="340" y="308" text-anchor="middle" class="small muted">ChatGPT</text>
+
+  <!-- Aksi -->
+  <rect x="18" y="344" width="186" height="54" rx="17" fill="#ffffff" opacity=".03" stroke="#ffffff" stroke-opacity=".22"/>
+  <text x="111" y="377" text-anchor="middle" font-size="15" font-weight="800"><tspan class="lime">▶</tspan>  Broadcast</text>
+  <rect x="216" y="344" width="186" height="54" rx="17" fill="#ffffff" opacity=".03" stroke="#ffffff" stroke-opacity=".22"/>
+  <text x="292" y="377" text-anchor="middle" font-size="15" font-weight="800"><tspan class="lime">▣</tspan>  Muse Talk</text>
+  <circle cx="372" cy="371" r="13" fill="#a3e635"/>
+  <text x="372" y="376" text-anchor="middle" font-size="13" font-weight="800" fill="#162006">4</text>
+
+  <text x="20" y="432" font-size="18" font-weight="800">Akun Muse</text>
+  <text x="400" y="432" text-anchor="end" font-size="13" class="muted">3 terhubung</text>
+
+  <!-- Grid akun: nama, status aktif, sisa token (contoh) -->
+  <g>
+    <rect x="18" y="446" width="186" height="104" rx="20" fill="#ffffff" opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle cx="48" cy="478" r="21" fill="url(#ava1)"/><text x="48" y="483" text-anchor="middle" font-size="12" font-weight="900">AU</text>
+    <text x="78" y="474" font-size="14" font-weight="800">Akun Utama</text>
+    <circle cx="82" cy="490" r="4" fill="#84cc16"/><text x="92" y="494" class="tiny muted">Aktif</text>
+    <text x="192" y="474" text-anchor="end" class="muted">⋮</text>
+    <text x="30" y="522" class="tiny">Sisa token 31B <tspan class="dim">· contoh</tspan></text>
+    <rect x="30" y="532" width="162" height="6" rx="3" fill="#ffffff" opacity=".14"/><rect x="30" y="532" width="155" height="6" rx="3" fill="#a3e635"/>
+  </g>
+  <g>
+    <rect x="216" y="446" width="186" height="104" rx="20" fill="#ffffff" opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle cx="246" cy="478" r="21" fill="url(#ava2)"/><text x="246" y="483" text-anchor="middle" font-size="12" font-weight="900">AK</text>
+    <text x="276" y="474" font-size="14" font-weight="800">Akun Kerja</text>
+    <circle cx="280" cy="490" r="4" fill="#84cc16"/><text x="290" y="494" class="tiny muted">Aktif</text>
+    <text x="390" y="474" text-anchor="end" class="muted">⋮</text>
+    <text x="228" y="522" class="tiny">Sisa token 30B <tspan class="dim">· contoh</tspan></text>
+    <rect x="228" y="532" width="162" height="6" rx="3" fill="#ffffff" opacity=".14"/><rect x="228" y="532" width="149" height="6" rx="3" fill="#a3e635"/>
+  </g>
+  <g>
+    <rect x="18" y="562" width="186" height="104" rx="20" fill="#ffffff" opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle cx="48" cy="594" r="21" fill="url(#ava3)"/><text x="48" y="599" text-anchor="middle" font-size="12" font-weight="900">CD</text>
+    <text x="78" y="590" font-size="14" font-weight="800">Cadangan</text>
+    <circle cx="82" cy="606" r="4" fill="#84cc16"/><text x="92" y="610" class="tiny muted">Terakhir aktif 18.00</text>
+    <text x="192" y="590" text-anchor="end" class="muted">⋮</text>
+    <text x="30" y="638" class="tiny">Sisa token 29B <tspan class="dim">· contoh</tspan></text>
+    <rect x="30" y="648" width="162" height="6" rx="3" fill="#ffffff" opacity=".14"/><rect x="30" y="648" width="143" height="6" rx="3" fill="#a3e635"/>
+  </g>
+  <g>
+    <rect x="216" y="562" width="186" height="104" rx="20" fill="#ffffff" opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle cx="246" cy="594" r="21" fill="url(#ava4)"/><text x="246" y="599" text-anchor="middle" font-size="12" font-weight="900">RS</text>
+    <text x="276" y="590" font-size="14" font-weight="800">Riset</text>
+    <circle cx="280" cy="606" r="4" fill="#84cc16"/><text x="290" y="610" class="tiny muted">Terakhir aktif 16 Des</text>
+    <text x="390" y="590" text-anchor="end" class="muted">⋮</text>
+    <text x="228" y="638" class="tiny">Sisa token 31B <tspan class="dim">· contoh</tspan></text>
+    <rect x="228" y="648" width="162" height="6" rx="3" fill="#ffffff" opacity=".14"/><rect x="228" y="648" width="155" height="6" rx="3" fill="#a3e635"/>
+  </g>
+  <g>
+    <rect x="18" y="678" width="186" height="104" rx="20" fill="#ffffff" opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle cx="48" cy="710" r="21" fill="url(#ava5)"/><text x="48" y="715" text-anchor="middle" font-size="12" font-weight="900">ST</text>
+    <text x="78" y="706" font-size="14" font-weight="800">Santai</text>
+    <circle cx="82" cy="722" r="4" fill="#84cc16"/><text x="92" y="726" class="tiny muted">Terakhir aktif 14 Des</text>
+    <text x="192" y="706" text-anchor="end" class="muted">⋮</text>
+    <text x="30" y="754" class="tiny">Sisa token 30B <tspan class="dim">· contoh</tspan></text>
+    <rect x="30" y="764" width="162" height="6" rx="3" fill="#ffffff" opacity=".14"/><rect x="30" y="764" width="149" height="6" rx="3" fill="#a3e635"/>
+  </g>
+  <g>
+    <rect x="216" y="678" width="186" height="104" rx="20" fill="#ffffff" opacity=".045" stroke="#ffffff" stroke-opacity=".14"/>
+    <circle cx="246" cy="710" r="21" fill="#2c4212"/><text x="246" y="717" text-anchor="middle" font-size="17" font-weight="900">+</text>
+    <text x="276" y="706" font-size="14" font-weight="800">Slot Kosong</text>
+    <circle cx="280" cy="722" r="4" fill="#94a3b8"/><text x="290" y="726" class="tiny muted">Belum login</text>
+    <text x="390" y="706" text-anchor="end" class="muted">⋮</text>
+    <text x="228" y="754" class="tiny">Sisa token belum terbaca</text>
+    <rect x="228" y="764" width="162" height="6" rx="3" fill="#ffffff" opacity=".14"/>
+  </g>
+
+  <!-- Navigasi bawah -->
+  <rect x="18" y="796" width="384" height="66" rx="24" fill="#0d1208" stroke="#ffffff" stroke-opacity=".15"/>
+  <rect x="25" y="803" width="88" height="52" rx="18" fill="#a3e635"/>
+  <text x="69" y="826" text-anchor="middle" font-size="18" fill="#162006">◉</text>
+  <text x="69" y="846" text-anchor="middle" class="tiny" font-weight="800" fill="#162006">Akun</text>
+  <text x="164" y="826" text-anchor="middle" font-size="18" class="muted">⌁</text>
+  <text x="164" y="846" text-anchor="middle" class="tiny muted">Monitor</text>
+  <text x="257" y="826" text-anchor="middle" font-size="17" class="muted">▦</text>
+  <text x="257" y="846" text-anchor="middle" class="tiny muted">Sesi</text>
+  <text x="350" y="826" text-anchor="middle" font-size="17" class="muted">⚙</text>
+  <text x="350" y="846" text-anchor="middle" class="tiny muted">Pengaturan</text>
+</svg>
